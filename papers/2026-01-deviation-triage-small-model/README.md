@@ -84,3 +84,4 @@ Check the files: `sha256sum data/*.jsonl` and compare with `MANIFEST.json`.
 - Article v1.18 – 01.12.2026: new header – the Rabbit Hole Society (Research) as publisher on the left, the pharma|40 virtual factory series with its cover on the right. Text, figures, tables and numbers unchanged (date of publication as in v1.16).
 - Article v1.19 – 01.12.2026: header refined (logo of the Rabbit Hole Society larger and in its original proportions, series cover over the full height, plain address). Text, figures, tables and numbers unchanged (date of publication as in v1.16).
 - Article v1.20 – 01.12.2026: header refined (Rabbit Hole Society in its own white box, circle above the name; hairline beside the series cover). Text, figures, tables and numbers unchanged (date of publication as in v1.16).
+- Article v1.21 – 01.12.2026: official square logo of the Rabbit Hole Society in the header. Text, figures, tables and numbers unchanged (date of publication as in v1.16).

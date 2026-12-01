@@ -47,13 +47,12 @@ body { margin: 0 auto; max-width: 210mm; padding: 14mm 15mm; background: var(--p
 .cv-wm b { font-weight: 600; }
 .cv-t { font: 600 7.2pt/1.15 var(--serif); }
 .cv-a { font: 600 6pt var(--sans); letter-spacing: .16em; opacity: .8; }
-/* header v6 (01.12.2026, study 1 from v1.20, study 2): two white boxes without a frame, as far apart as they are from
-   the rule: left the society as publisher, circle above the name in the logo's proportions (circle 176 : name 701);
+/* header v7 (01.12.2026, study 1 from v1.21, study 2): two white boxes without a frame, as far apart as they are from
+   the rule: left the society as publisher with its official square logo;
    right the series with the address and, over the full height, the cover behind a hairline */
 .jband.jv4 { gap: 3mm; }
-.jv4 .jsoc { width: 45.3mm; height: 31.2mm; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2mm; background: var(--surface); }
-.jv4 .jm { width: 9.5mm; height: 9.5mm; flex: none; }
-.jv4 .jn { display: block; width: 37.8mm; }
+.jv4 .jsoc { width: 34.4mm; height: 31.2mm; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2mm; background: var(--surface); }
+.jv4 .jq { display: block; width: 28.1mm; height: auto; }
 .jser { flex: 1; display: flex; align-items: stretch; background: var(--surface); height: 31.2mm; }
 .jtxt { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .jtxt .jname { white-space: nowrap; font-size: 13.3pt; }
