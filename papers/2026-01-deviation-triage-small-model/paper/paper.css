@@ -24,6 +24,11 @@ body { margin: 0 auto; max-width: 210mm; padding: 14mm 15mm; background: var(--p
    right (its picture, e.g. series-airi.jpg next to the paper; without one a typographic cover); thick rule below */
 .jhead { text-align: left; }
 .jband { display: flex; align-items: stretch; gap: 4mm; border-bottom: 1.6px solid var(--ink); padding: 0 0 3mm; }
+/* left column since 01.12.2026: logo of the Rabbit Hole Society above the one of the virtual factory */
+.jlogos { display: flex; flex-direction: column; justify-content: center; gap: 4.5mm; width: 38mm; flex: none; }
+.jsoc { display: flex; align-items: center; gap: 1.6mm; }
+.jsoc .jm { width: 8.5mm; height: 8.5mm; border-radius: 50%; }
+.jsoc .jn { width: 28mm; height: auto; }
 .jlogo { display: flex; flex-direction: column; justify-content: center; width: 38mm; color: var(--ink); }
 .jlogo .wm { font: 500 17pt/1 "IBM Plex Sans", var(--sans); letter-spacing: -.02em; white-space: nowrap; }
 .jlogo .wm b { font-weight: 600; color: var(--accent); }
