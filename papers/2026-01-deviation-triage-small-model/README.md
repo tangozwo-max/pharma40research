@@ -1,28 +1,25 @@
 # 2026-AIRI-01 · Task-specific fine-tuning of a small AI model for GMP deviation triage
 
-*Effects of LoRA fine-tuning and switchable AI quality controls on classification accuracy and data integrity*
+*Effects of LoRA fine-tuning and switchable AI quality controls on classification performance and data integrity*
 (Experiment 2 of the pharma|40 virtual factory)
 
 **Status:** working paper, not peer reviewed · **Author:** Alessandro Cancemi · **Licence:** CC BY 4.0
 
 ## Abstract
 
-Shift staff describe deviations in short free-text notes; turning a note into a structured triage record
-(class, equipment, batch, time, evidence) is a narrow, repetitive task a language model could prepare for a human
-reviewer. Two errors matter: a wrong class and an invented value, which in GMP terms is a data-integrity failure.
-On a synthetic, generator-labelled data set of 4,286 notes from 150 cause families, five switchable AI quality controls (AiQC)
-around one small open-weight model (Qwen3-8B) and LoRA fine-tuning were tested. Code-side grounding removed invented
-values (21.1 % to 0.0 %) without loss of classification; a LoRA adapter trained for 20 minutes raised macro-F1 on
-unseen cause families from 94.3 % to 98.2 %, not worse than a large hosted reference model on
-unseen families (+1.4 points, not significant) and better on seen families (+3.9). Classification and grounding
-are separate problems with separate remedies: training decides the class, code decides whether the values are true.
-Results are on synthetic data and await confirmation on real plant notes.
+**Background.** In pharmaceutical manufacturing, free-text deviation notes must be triaged: class, equipment, batch, time and the words that support them. The task is narrow and repetitive, with high demands on correctness – which invites a language model that prepares the record for a human reviewer. Two errors matter: a wrong class, and an *invented value* – an identifier, time or quote that is not in the note, a potential data-integrity risk under Good Manufacturing Practice (GMP). This exploratory study evaluates how far the performance of a small open model that a plant could host itself can be raised, and which levers change it; a model run on site keeps the data in the plant, keeps its validated version fixed and can be trained on the plant's own cases.
+
+**Methods.** On a synthetic, generator-labelled data set of 4,286 notes from 150 cause families, we evaluated one small open-weight model (Qwen3-8B), self-hosted on a rented GPU, with five switchable AI quality controls (AiQC) – deterministic code (D-AiQC), further model calls (P-AiQC) or both – and with LoRA fine-tuning in the pipeline input format. Labels are the generator's synthetic reference labels. Test sets held 900 notes from unseen and 360 from seen families; confidence intervals resample whole families. A hosted reference model and a fine-tuned conventional classifier (DeBERTa-v3-base) served as comparisons.
+
+**Results.** The bare model reached 87.0 % macro-F1 on unseen families and invented a value in 36.2 % of answers; ten examples raised macro-F1 to 94.3 % but left 21.1 % invented values. With the controls, the scorer found no invented value on either test set, without loss of classification. A LoRA adapter trained for 20 minutes on 2,756 notes, run with candidate constraints instead of the examples, reached 98.2 % (+3.9 points over the prompted set-up, 95 % CI +1.8 to +7.2) with one model call per note and a third of the prompt; its remaining 0.8 % invented values were quotes that were not word for word. With the full controls it reached 97.7 % with none found. Added on top of the same controls, the adapter's own gain was smaller and uncertain (+2.3 points, 95 % CI including zero). Against the hosted reference (96.8 %) the difference on unseen families was +1.4 points (95 % CI −1.4 to +5.3): neither superiority nor equivalence was shown. The classifier fell behind on new causes (89.4 %) and, as a pre-registered pre-filter, lowered macro-F1 (−2.9), but as a second opinion it flagged 13 of the model's 16 errors, together with 91 correct answers.
+
+**Conclusion.** Within the limits of this study – synthetic data, one base model, one training run per variant – the results indicate that a small self-hosted open model can reach the performance range of a hosted reference on a narrow, synthetic GMP task. This took two separate remedies: task-specific training for the class and deterministic quality controls in code for the values; neither replaced the other. Independent label review, real plant notes, repeatability tests and site-specific validation are still pending; the study does not establish GMP compliance.
 
 ## Contents
 
 | Path | What |
 |---|---|
-| `paper/` | the article: `Cancemi_2026_Task-specific-fine-tuning-of-a-small-AI-model-for-GMP-deviation-triage.pdf` (12 pages) and its HTML source (`experiment-2.html`) with `paper.css` and the figures |
+| `paper/` | the article: `Cancemi_2026_Task-specific-fine-tuning-of-a-small-AI-model-for-GMP-deviation-triage.pdf` (15 pages) and its HTML source (`experiment-2.html`) with `paper.css` and the figures |
 | `data/` | data set v2 as used in the article (frozen 23.11.2026), see below |
 | `CITATION.cff` | citation |
 
@@ -32,8 +29,8 @@ available on request.
 ## Data set v2
 
 Synthetic shift notes about deviations in a fictional oral-solid-dose plant. Equipment, batches and times are
-invented. The notes were written by language models from simulated causes; the label is the simulated cause
-(generator truth), checked by an independent model, disagreements settled by rules of the author. Label quality is
+invented. The notes were written by language models from simulated causes; the label is the generator's reference label for the simulated
+cause, checked by an independent model, disagreements settled by rules of the author. Label quality is
 discussed in the article.
 
 | File | Records | Cause families | Use |
@@ -45,7 +42,8 @@ discussed in the article.
 
 `MANIFEST.json` holds record counts, class and writer counts and the SHA-256 checksum of every file.
 Train and dev notes come from open-weight models over APIs; the test notes were written by commercial chat models
-that took no part in the training data.
+that took no part in the training data. They are published for evaluation; their providers' terms may restrict
+using them to train other models.
 
 One JSON object per line:
 
@@ -86,3 +84,4 @@ Check the files: `sha256sum data/*.jsonl` and compare with `MANIFEST.json`.
 - Article v1.20 – 01.12.2026: header refined (Rabbit Hole Society in its own white box, circle above the name; hairline beside the series cover). Text, figures, tables and numbers unchanged (date of publication as in v1.16).
 - Article v1.21 – 01.12.2026: official square logo of the Rabbit Hole Society in the header. Text, figures, tables and numbers unchanged (date of publication as in v1.16).
 - Article v1.22 – 01.12.2026: logo in the header 15 % smaller. Text, figures, tables and numbers unchanged (date of publication as in v1.16).
+- Article v1.23 – 03.12.2026, after a second critical review before publication: results tied to the set-up that produced them (adapter with candidate constraints, full controls, the adapter alone with an interval that includes zero); the comparison with the hosted reference stated as "neither better nor equivalent shown"; new paragraph on accuracy and error types (empty and wrong-but-present batch values); S4 and S5 described as code with a possible model call; "self-hosted on a rented GPU"; reference labels instead of truth; regulatory section updated (EMA workshop 2026, Annex 22 still a draft); limitations extended; subtitle "classification performance". Numbers of the experiment unchanged.

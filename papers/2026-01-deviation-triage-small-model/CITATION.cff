@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this paper or its data set, please cite it as below."
-title: "Task-specific fine-tuning of a small AI model for GMP deviation triage: effects of LoRA fine-tuning and switchable building blocks on classification accuracy and data integrity"
+title: "Task-specific fine-tuning of a small AI model for GMP deviation triage: effects of LoRA fine-tuning and switchable AI quality controls on classification performance and data integrity"
 type: report
 authors:
   - family-names: Cancemi
@@ -10,9 +10,11 @@ repository-code: "https://github.com/tangozwo-max/pharma40research/tree/main/pap
 url: "https://pharma40.de/research"
 license: CC-BY-4.0
 abstract: >-
-  A small open-weight model (Qwen3-8B) with five switchable building blocks and LoRA fine-tuning, tested on a
-  synthetic data set of 4,286 deviation notes from 150 cause families. Code-side grounding removed invented values;
-  a LoRA adapter raised macro-F1 on unseen cause families from 94.3 % to 98.2 %. Working paper, not peer reviewed.
+  Exploratory study on a synthetic, generator-labelled data set of 4,286 deviation notes from 150 cause families: one
+  small open-weight model (Qwen3-8B), self-hosted on a rented GPU, with five switchable AI quality controls and LoRA
+  fine-tuning. With grounding checks in code the scorer found no invented values; the adapter with candidate
+  constraints reached 98.2 % macro-F1 on unseen cause families, in the range of a large hosted reference model
+  (+1.4 points, 95 % CI -1.4 to +5.3). Working paper, not peer reviewed.
 keywords:
   - small language models
   - LoRA
