@@ -18,7 +18,8 @@ about is told in the [devlog](https://pharma40.de/devlog).
 
 Each paper has its own folder `papers/YYYY-NN-slug/` with
 
-- `paper/` – the article as PDF and its source (HTML or Markdown),
+- `paper/` – the article as PDF, its source (HTML or Markdown) and `paper.md`, a Markdown version for people and AI agents
+  (made with `python scripts/paper_md.py papers/<folder>/paper/<source>.html`),
 - `data/` – the published data, with a manifest and checksums,
 - `CITATION.cff` – how to cite it,
 - `README.md` – abstract, version history and what is (and is not) published.

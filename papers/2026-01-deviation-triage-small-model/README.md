@@ -19,7 +19,7 @@
 
 | Path | What |
 |---|---|
-| `paper/` | the article: `Cancemi_2026_Task-specific-fine-tuning-of-a-small-AI-model-for-GMP-deviation-triage.pdf` (15 pages) and its HTML source (`experiment-2.html`) with `paper.css` and the figures |
+| `paper/` | the article: `Cancemi_2026_Task-specific-fine-tuning-of-a-small-AI-model-for-GMP-deviation-triage.pdf` (15 pages) and its HTML source (`experiment-2.html`) with `paper.css` and the figures; [`paper.md`](paper/paper.md), the same article as Markdown for people and AI agents (tables as text, figures linked) |
 | `data/` | data set v2 as used in the article (frozen 23.11.2026), see below |
 | `CITATION.cff` | citation |
 
@@ -85,3 +85,4 @@ Check the files: `sha256sum data/*.jsonl` and compare with `MANIFEST.json`.
 - Article v1.21 – 01.12.2026: official square logo of the Rabbit Hole Society in the header. Text, figures, tables and numbers unchanged (date of publication as in v1.16).
 - Article v1.22 – 01.12.2026: logo in the header 15 % smaller. Text, figures, tables and numbers unchanged (date of publication as in v1.16).
 - Article v1.23 – 03.12.2026, after a second critical review before publication: results tied to the set-up that produced them (adapter with candidate constraints, full controls, the adapter alone with an interval that includes zero); the comparison with the hosted reference stated as "neither better nor equivalent shown"; new paragraph on accuracy and error types (empty and wrong-but-present batch values); S4 and S5 described as code with a possible model call; "self-hosted on a rented GPU"; reference labels instead of truth; regulatory section updated (EMA workshop 2026, Annex 22 still a draft); limitations extended; subtitle "classification performance". Numbers of the experiment unchanged.
+- Markdown version `paper/paper.md` of article v1.23 – 03.12.2026, generated from the HTML with `scripts/paper_md.py`; the PDF stays the version of record.
