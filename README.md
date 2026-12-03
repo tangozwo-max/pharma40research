@@ -40,4 +40,4 @@ Run it locally before committing: `bash scripts/check-sensitive.sh`.
 
 ## Contact
 
-Alessandro Cancemi · [pharma40.de](https://pharma40.de) · discussion on [LinkedIn](https://www.linkedin.com/in/alessandro-cancemi-b56331187/)
+Alessandro Cancemi · [pharma40.de](https://pharma40.de) · discussion on [LinkedIn](https://www.linkedin.com/in/cancemi/)
