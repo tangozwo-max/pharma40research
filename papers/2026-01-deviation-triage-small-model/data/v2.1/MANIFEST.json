@@ -1,0 +1,158 @@
+{
+ "dataset": "pharma40 deviation classification v2.1 (experiment 2)",
+ "version": "2.1",
+ "derived_from": {
+  "version": "2",
+  "sha256": {
+   "train.jsonl": "7bfc04d49caf44e8df5658be178b5a491911e913d26bd0edbba2fa695789ecb4",
+   "dev.jsonl": "ea9a354816e82bdc89cf9294e9f6c05e8add3bd0bfec8c3b465b306d94342242",
+   "eval_unseen.jsonl": "6dda461834f62b9b3afde0b81160932d4fcd53ace960dcf6de10b835eda5e1bb",
+   "eval_seen.jsonl": "79c12a9fcc4c70ab3d8ca25b188e4cc990190fdd641a66b6137e4a76ecfc8919"
+  }
+ },
+ "changed_on": "2026-12-07",
+ "frozen_on": "2026-11-23",
+ "taxonomy_version": "1.0.0",
+ "families_version": "2.0.0",
+ "writer_prompt": "data2/writer.md (v1.0 for b01, v1.1 after)",
+ "family_split_disjoint": true,
+ "eval_seen_families_in_train": true,
+ "rule_on_model_outputs": "train/dev text only from open-weight models over APIs (DeepSeek, GLM); commercial chat models wrote eval notes only; DeepSeek checked every eval note and wrote none",
+ "label_quality": {
+  "source": "generator truth (simulated cause); independent checker DeepSeek; disagreements adjudicated by owner rulings (data2/rulings.json)",
+  "human_review": "owner quick check of 10 notes (4 settled by a class rule, 6 random): 10/10 correct, 23.11.2026. The planned random sample of 100 (data2/review/) was not reviewed; silver set, error rate not human-measured.",
+  "second_review": "Blind second review of the 65 test notes on which the checker disagreed with the reference label, plus 15 random control notes (labelled from the note text only, by the written rubric, without seeing reference or checker labels): 19 disagreements with the reference, 0 among the controls.",
+  "v21_changes": "5 gold classes corrected (2026-12-07); rulings written before the test results are otherwise kept; see CHANGELOG.md and rulings.json (key 2026-12-07)"
+ },
+ "split_of_families": {
+  "train": 90,
+  "dev": 15,
+  "eval": 45
+ },
+ "files": {
+  "train.jsonl": {
+   "records": 2756,
+   "sha256": "7bfc04d49caf44e8df5658be178b5a491911e913d26bd0edbba2fa695789ecb4",
+   "per_class": {
+    "documentation_error": 552,
+    "equipment_failure": 568,
+    "material_issue": 543,
+    "process_parameter_excursion": 520,
+    "uncertain_review": 573
+   },
+   "per_writer": {
+    "deepseek-chat": 1421,
+    "zai-org/GLM-5.3-Flash": 1335
+   },
+   "families": 90,
+   "with_ruling": 0,
+   "with_ruling_v21": 0
+  },
+  "dev.jsonl": {
+   "records": 270,
+   "sha256": "ea9a354816e82bdc89cf9294e9f6c05e8add3bd0bfec8c3b465b306d94342242",
+   "per_class": {
+    "documentation_error": 53,
+    "equipment_failure": 58,
+    "material_issue": 57,
+    "process_parameter_excursion": 47,
+    "uncertain_review": 55
+   },
+   "per_writer": {
+    "deepseek-chat": 137,
+    "zai-org/GLM-5.3-Flash": 133
+   },
+   "families": 15,
+   "with_ruling": 0,
+   "with_ruling_v21": 0
+  },
+  "eval_unseen.jsonl": {
+   "records": 900,
+   "sha256": "074fcf41497156e596ec838ae22c5b5cf48615e9f9aaf7af09b198adcca0a6e9",
+   "per_class": {
+    "documentation_error": 180,
+    "equipment_failure": 180,
+    "material_issue": 180,
+    "process_parameter_excursion": 176,
+    "uncertain_review": 184
+   },
+   "per_writer": {
+    "claude.ai (Fable 5.2)": 250,
+    "claude.ai (Opus)": 100,
+    "kimi via perplexity (Kimi 3)": 100,
+    "chatgpt (assumed: b09 was assigned to ChatGPT)": 50,
+    "kimi via perplexity (Kimi 3, assumed: b12 was assigned to Kimi)": 50,
+    "chatgpt (model not stated)": 50,
+    "kimi via perplexity (Kimi 3, assumed: b15 was assigned to Kimi)": 50,
+    "claude.ai (model not stated)": 50,
+    "chatgpt (model not stated, probably the lower tier)": 50,
+    "chatgpt (assumed: b14 was assigned to ChatGPT)": 50,
+    "chatgpt (assumed: b11 was assigned to ChatGPT)": 50,
+    "kimi via perplexity (Kimi 3, assumed: b10 was assigned to Kimi)": 50
+   },
+   "families": 45,
+   "with_ruling": 51,
+   "with_ruling_v21": 4
+  },
+  "eval_seen.jsonl": {
+   "records": 360,
+   "sha256": "796cc5d55f183343d7c7d91907b19a2fe7514ae701227e9162bb4bd74eb47d8f",
+   "per_class": {
+    "documentation_error": 72,
+    "equipment_failure": 72,
+    "material_issue": 72,
+    "process_parameter_excursion": 71,
+    "uncertain_review": 73
+   },
+   "per_writer": {
+    "moonshotai/Kimi-K3 (Nebius API)": 256,
+    "openai/gpt-oss-120b (Nebius API)": 104
+   },
+   "families": 90,
+   "with_ruling": 15,
+   "with_ruling_v21": 1
+  }
+ },
+ "changes": [
+  {
+   "id": "eu-01136",
+   "split": "eval_unseen",
+   "family": "PP08",
+   "from": "process_parameter_excursion",
+   "to": "uncertain_review",
+   "reason": "the class-pair ruling of 23.11.2026 (excursion kept when 'the equipment [is] checked and fine') does not apply: its own condition is not met - press held for review, no check written; room RH also high."
+  },
+  {
+   "id": "eu-01142",
+   "split": "eval_unseen",
+   "family": "PP08",
+   "from": "process_parameter_excursion",
+   "to": "uncertain_review",
+   "reason": "the class-pair ruling of 23.11.2026 (excursion kept when 'the equipment [is] checked and fine') does not apply: its own condition is not met - no cause named and no equipment check written (operating data 'available for engineering review')."
+  },
+  {
+   "id": "eu-01173",
+   "split": "eval_unseen",
+   "family": "PP10",
+   "from": "process_parameter_excursion",
+   "to": "uncertain_review",
+   "reason": "the class-pair ruling of 23.11.2026 (excursion kept when 'the equipment [is] checked and fine') does not apply: its own condition is not met - no equipment check written."
+  },
+  {
+   "id": "eu-01176",
+   "split": "eval_unseen",
+   "family": "PP10",
+   "from": "process_parameter_excursion",
+   "to": "uncertain_review",
+   "reason": "the class-pair ruling of 23.11.2026 (excursion kept when 'the equipment [is] checked and fine') does not apply: its own condition is not met - the note says 'Operators requested equipment review; no mechanical intervention made', no check written."
+  },
+  {
+   "id": "es-00977",
+   "split": "eval_seen",
+   "family": "PP02",
+   "from": "process_parameter_excursion",
+   "to": "uncertain_review",
+   "reason": "Label error: the note says 'press force high, within spec, press OK', which contradicts a parameter excursion."
+  }
+ ]
+}

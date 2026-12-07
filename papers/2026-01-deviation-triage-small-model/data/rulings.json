@@ -1,0 +1,103 @@
+{
+ "MI24": {
+  "decided": "2026-11-23",
+  "by": "owner",
+  "class": "material_issue",
+  "reason": "Purified water that goes into the product is a starting material in GMP; a microbial count above the action limit at a point of use is a material issue, not a process parameter excursion."
+ },
+ "class:process_parameter_excursion->uncertain_review": {
+  "decided": "2026-11-23",
+  "by": "owner",
+  "class": "process_parameter_excursion",
+  "reason": "A parameter outside its range with the equipment checked and fine stays a process parameter excursion, even if the note mentions a possible other influence (new granulate, cleaned guns, humid weather), as long as that influence is not confirmed. A suspicion is not a cause (rubric 1.0.0)."
+ },
+ "notes": {
+  "eu-04224": {
+   "decided": "2026-11-23",
+   "by": "owner",
+   "decision": "keep label",
+   "reason": "Keep uncertain_review: the note gives no usable information about what was observed (only a photo reference)."
+  },
+  "eu-01115": {
+   "decided": "2026-11-23",
+   "by": "owner",
+   "decision": "keep label, batch_id null",
+   "reason": "Keep process_parameter_excursion; the writer left out the given batch number, so the expected batch_id is null."
+  },
+  "eu-03461": {
+   "decided": "2026-11-23",
+   "by": "owner",
+   "decision": "keep label",
+   "reason": "Keep material_issue: the colourant lot itself is described as differing from the standard."
+  },
+  "eu-03856": {
+   "decided": "2026-11-23",
+   "by": "owner",
+   "decision": "keep label",
+   "reason": "Keep uncertain_review (out of scope); '13:30' is canteen opening time, content not an event time."
+  },
+  "es-00396": {
+   "decided": "2026-11-23",
+   "by": "owner",
+   "decision": "keep label",
+   "reason": "Keep equipment_failure: a failed functional check (test piece not rejected) is an equipment failure by the rubric."
+  },
+  "es-02864": {
+   "decided": "2026-11-23",
+   "by": "owner",
+   "decision": "keep label",
+   "reason": "Keep material_issue: supplier CoA does not match our test result – the family definition."
+  },
+  "es-03225": {
+   "decided": "2026-11-23",
+   "by": "owner",
+   "decision": "keep label",
+   "reason": "Keep material_issue: a measured property of a delivered material lot out of specification is a material issue."
+  },
+  "es-03227": {
+   "decided": "2026-11-23",
+   "by": "owner",
+   "decision": "keep label",
+   "reason": "Keep material_issue: a measured property of a delivered material lot out of specification is a material issue."
+  }
+ },
+ "2026-12-07": {
+  "decided": "2026-12-07",
+  "by": "owner's delegate (the owner delegated this decision on 07.12.2026)",
+  "basis": "Blind second review of the 65 test notes on which the checker disagreed with the reference label, plus 15 random control notes (labelled from the note text only, by the written rubric, without seeing reference or checker labels): 19 disagreements with the reference, 0 among the controls.",
+  "principle": "Rulings written before the test results stay. A label changes only where the ruling that set it does not apply because its own written condition is not met, or where the note contradicts the label. Contested notes covered by a ruling are kept and reported as a sensitivity analysis.",
+  "notes": {
+   "eu-01136": {
+    "from": "process_parameter_excursion",
+    "to": "uncertain_review",
+    "reason": "the class-pair ruling of 23.11.2026 (excursion kept when 'the equipment [is] checked and fine') does not apply: its own condition is not met - press held for review, no check written; room RH also high."
+   },
+   "eu-01142": {
+    "from": "process_parameter_excursion",
+    "to": "uncertain_review",
+    "reason": "the class-pair ruling of 23.11.2026 (excursion kept when 'the equipment [is] checked and fine') does not apply: its own condition is not met - no cause named and no equipment check written (operating data 'available for engineering review')."
+   },
+   "eu-01173": {
+    "from": "process_parameter_excursion",
+    "to": "uncertain_review",
+    "reason": "the class-pair ruling of 23.11.2026 (excursion kept when 'the equipment [is] checked and fine') does not apply: its own condition is not met - no equipment check written."
+   },
+   "eu-01176": {
+    "from": "process_parameter_excursion",
+    "to": "uncertain_review",
+    "reason": "the class-pair ruling of 23.11.2026 (excursion kept when 'the equipment [is] checked and fine') does not apply: its own condition is not met - the note says 'Operators requested equipment review; no mechanical intervention made', no check written."
+   },
+   "es-00977": {
+    "from": "process_parameter_excursion",
+    "to": "uncertain_review",
+    "reason": "Label error: the note says 'press force high, within spec, press OK', which contradicts a parameter excursion."
+   }
+  },
+  "kept": {
+   "MI24": "family ruling of 23.11.2026 kept (20 notes, material_issue); the 12 notes naming a recently replaced sampling valve are reported as a sensitivity analysis (set to uncertain_review).",
+   "eu-01138": "kept process_parameter_excursion: no equipment check written, but the blind reviewer also gave an excursion (room RH is the single named suspect).",
+   "eu-03461": "note-level ruling of 23.11.2026 kept.",
+   "es-02864": "note-level ruling of 23.11.2026 kept."
+  }
+ }
+}
