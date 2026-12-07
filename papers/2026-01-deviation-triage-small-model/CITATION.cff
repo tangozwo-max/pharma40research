@@ -13,8 +13,9 @@ abstract: >-
   Exploratory study on a synthetic, generator-labelled data set of 4,286 deviation notes from 150 cause families: one
   small open-weight model (Qwen3-8B), self-hosted on a rented GPU, with five switchable AI quality controls and LoRA
   fine-tuning. With grounding checks in code the scorer found no invented values; the adapter with candidate
-  constraints reached 98.2 % macro-F1 on unseen cause families, in the range of a large hosted reference model
-  (+1.4 points, 95 % CI -1.4 to +5.3). Working paper, not peer reviewed.
+  constraints reached 98.2 % macro-F1 on unseen cause families (+3.9 points over prompting), on par with a large hosted
+  reference model (+1.4 points, 95 % CI -1.4 to +5.3; +0.0 without the one family with disputed labels). Working
+  paper, not peer reviewed.
 keywords:
   - small language models
   - LoRA
