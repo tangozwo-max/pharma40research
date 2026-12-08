@@ -4,7 +4,7 @@ Derived from data set v2 (frozen 23.11.2026) on 07.12.2026. Same notes, same ord
 
 Basis: Blind second review of the 65 test notes on which the checker disagreed with the reference label, plus 15 random control notes (labelled from the note text only, by the written rubric, without seeing reference or checker labels): 19 disagreements with the reference, 0 among the controls.
 
-Decided by: owner's delegate (the owner delegated this decision on 07.12.2026).
+Decided by: owner's delegate (the owner delegated this decision on 07.12.2026). Approved by the owner on 08.12.2026.
 
 | id | set | family | v2 class | v2.1 class | reason |
 |---|---|---|---|---|---|
