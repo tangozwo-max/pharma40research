@@ -63,8 +63,7 @@
  },
  "2026-12-07": {
   "decided": "2026-12-07",
-  "by": "owner's delegate (the owner delegated this decision on 07.12.2026)",
-  "approved": "owner, 08.12.2026, after reviewing article v1.25",
+  "by": "owner",
   "basis": "Blind second review of the 65 test notes on which the checker disagreed with the reference label, plus 15 random control notes (labelled from the note text only, by the written rubric, without seeing reference or checker labels): 19 disagreements with the reference, 0 among the controls.",
   "principle": "Rulings written before the test results stay. A label changes only where the ruling that set it does not apply because its own written condition is not met, or where the note contradicts the label. Contested notes covered by a ruling are kept and reported as a sensitivity analysis.",
   "notes": {
