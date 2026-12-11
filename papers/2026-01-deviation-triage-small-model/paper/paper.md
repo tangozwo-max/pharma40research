@@ -6,9 +6,8 @@
 
 - **Author:** Alessandro Cancemi
 - **Research ID:** 2026-AIRI-01
-- **Published:** 27 November 2026 · Version 1.27 (revised 11 December 2026)
-- **Keywords:** small language models; LoRA; structured extraction; grounding; data integrity; GMP; deviation management; ablation; cluster bootstrap
-- Article and data set v2.1 (v2 kept): github.com/tangozwo-max/pharma40research, folder `papers/2026-01-deviation-triage-small-model/` (text and data CC BY 4.0). Code and run outputs available on request.
+- **Published:** 11 December 2026 · Version 1.28
+- **Reviewer:** –
 
 > Markdown version of the article, for people and AI agents. The PDF ([Cancemi_2026_Task-specific-fine-tuning-of-a-small-AI-model-for-GMP-deviation-triage.pdf](Cancemi_2026_Task-specific-fine-tuning-of-a-small-AI-model-for-GMP-deviation-triage.pdf)) is the version of record; tables and figures here follow it, the layout does not. Generated from `experiment-2.html` with `scripts/paper_md.py`.
 
@@ -19,6 +18,9 @@ Artificial intelligence is now being adopted across industries, and many compani
 We generated 4,286 synthetic notes whose labels come from code, not from a model, and tested Qwen3-8B on notes from causes it had never seen, step by step: bare, with examples, with quality controls in deterministic code and in further model calls, and with a LoRA adapter.
 
 The bare model reached 86.7 % macro-F1 and invented a value in 36.2 % of answers. With the controls, no invented value was found. The adapter, trained in 20 minutes, raised macro-F1 to 97.8 %, on par with a hosted reference model. Training improved the class and code controls removed the invented values; neither replaced the other. The data is synthetic, and review by people, real plant notes and validation are still pending.
+
+- **Keywords:** small language models; LoRA; structured extraction; grounding; data integrity; GMP; deviation management; ablation; cluster bootstrap
+- [Repository](https://github.com/tangozwo-max/pharma40research/tree/main/papers/2026-01-deviation-triage-small-model)
 
 ## 1. Introduction
 
