@@ -6,7 +6,7 @@
 
 - **Author:** Alessandro Cancemi
 - **Research ID:** 2026-AIRI-01
-- **Published:** 27 November 2026 · Version 1.25 (revised 7 December 2026)
+- **Published:** 27 November 2026 · Version 1.26 (revised 7 December 2026)
 - **Keywords:** small language models; LoRA; structured extraction; grounding; data integrity; GMP; deviation management; ablation; cluster bootstrap
 - Article and data set v2.1 (v2 kept): github.com/tangozwo-max/pharma40research, folder `papers/2026-01-deviation-triage-small-model/` (text and data CC BY 4.0). Code and run outputs available on request.
 

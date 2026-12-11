@@ -20,11 +20,11 @@ body { margin: 0 auto; max-width: 210mm; padding: 14mm 15mm; background: var(--p
   font: 9.4pt/1.42 var(--serif); hyphens: auto; -webkit-hyphens: auto; text-align: justify; }
 @media print { body { padding: 0; max-width: none; background: var(--paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
-/* header: logo of the virtual factory left, white box with the series title and its homepage, the series cover
+/* header: logo of pharma|40 left, white box with the series title and its homepage, the series cover
    right (its picture, e.g. series-airi.jpg next to the paper; without one a typographic cover); thick rule below */
 .jhead { text-align: left; }
 .jband { display: flex; align-items: stretch; gap: 4mm; border-bottom: 1.6px solid var(--ink); padding: 0 0 3mm; }
-/* left column since 01.12.2026: logo of the Rabbit Hole Society above the one of the virtual factory */
+/* left column since 01.12.2026: logo of the Rabbit Hole Society above the one of pharma|40 */
 .jlogos { display: flex; flex-direction: column; justify-content: center; gap: 4.5mm; width: 38mm; flex: none; }
 .jsoc { display: flex; align-items: center; gap: 1.6mm; }
 .jsoc .jm { width: 8.5mm; height: 8.5mm; border-radius: 50%; }
@@ -56,9 +56,10 @@ body { margin: 0 auto; max-width: 210mm; padding: 14mm 15mm; background: var(--p
 .jser { flex: 1; display: flex; align-items: stretch; background: var(--surface); height: 31.2mm; }
 .jtxt { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .jtxt .jname { white-space: nowrap; font-size: 13.3pt; }
-.jvf { font: 500 11.2pt/1 "IBM Plex Sans", var(--sans); color: var(--ink); }
-.jvf b { font-weight: 600; color: var(--accent); }
-.jvs { font: 6.4pt var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-left: 2mm; }
+/* since 11.12.2026 the logo as one compact block (brand-lockup.svg from scripts/brand/build_logos.py): the subtitle
+   "Virtual Research Factory" exactly as wide as the word mark pharma|40; until then "pharma|40 virtual factory series" */
+.jvf { display: block; }
+.jvf img { display: block; width: 26mm; height: auto; }
 .jurl { font: 6pt/1 var(--sans); letter-spacing: .08em; color: #8A929D; }
 .jv4 .jcover { width: 22mm; height: 31.2mm; aspect-ratio: auto; }
 .jv4 .jcover:has(img) { border: 0; box-shadow: -.35px 0 0 #DAD7D0; overflow: visible; }
